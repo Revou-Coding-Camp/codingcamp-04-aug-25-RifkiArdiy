@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center">
+    <div class="bg-gray-800 p-6 rounded-lg w-full max-w-lg shadow-lg">
+        <h1 class="text-2xl font-bold text-center mb-4">Todo List</h1>
+
+        <!-- Form -->
+        <form onsubmit="event.preventDefault(); validateForm();" class="flex gap-2 mb-4">
+            <input required type="text" id="todo-input" placeholder="Add a todo..."
+                class="flex-1 p-2 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-indigo-400">
+            <input required type="date" id="date-input"
+                class="p-2 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-indigo-400">
+            <button type="submit"
+                class="bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded text-white font-bold">+</button>
+        </form>
+
+        <!-- Actions -->
+        <div class="flex justify-between mb-4">
+            <button onclick="filterTodosToday()" class="bg-blue-500 hover:bg-blue-600 px-3 py-1 rounded">Filter
+                Today</button>
+            <button onclick="deleteAllTodos()" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded">Delete All</button>
+        </div>
+
+        <!-- Todo List -->
+        <div id="todo-list" class="space-y-2">
+            <p class="text-center text-gray-400">No task found</p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
